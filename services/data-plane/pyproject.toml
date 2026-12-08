@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "uip-data-plane"
+version = "0.1.0"
+description = "Data Plane (Outbox Relay, Celery Workers, RuntimeManager, Ephemeral Diagnostics) cho UIP"
+requires-python = ">=3.11"
+dependencies = [
+    "uip-core",
+    "uip-plugin-sdk",
+    "uip-engine-obsei",
+    "celery>=5.4.0",
+    "redis>=5.0.0",
+    "docker>=7.0.0",
+    "sqlalchemy[asyncio]>=2.0.30",
+    "asyncpg>=0.29.0",
+    "aiosqlite>=0.20.0",
+    "greenlet>=3.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/uip_data_plane"]

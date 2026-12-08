@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "uip-core"
+version = "0.1.0"
+description = "Lõi miền nghiệp vụ và hợp đồng nền tảng Universal Integration Platform (UIP)"
+requires-python = ">=3.11"
+# Ràng buộc bất biến: chỉ phụ thuộc pydantic>=2.0 và Python 3.11+ standard library.
+dependencies = [
+    "pydantic>=2.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/uip_core"]

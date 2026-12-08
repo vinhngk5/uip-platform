@@ -1,0 +1,15 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "uip-plugin-sdk"
+version = "0.1.0"
+description = "SDK phát triển Plugin, Connector và kiểm thử hợp đồng cho UIP"
+requires-python = ">=3.11"
+dependencies = [
+    "uip-core",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/uip_plugin_sdk"]

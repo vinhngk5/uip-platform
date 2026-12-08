@@ -1,0 +1,77 @@
+# Cấu hình gốc uv Workspace Monorepo cho Universal Integration Platform (UIP)
+
+[project]
+name = "uip-workspace"
+version = "0.1.0"
+description = "Universal Integration Platform (UIP) - Không gian làm việc Monorepo"
+requires-python = ">=3.11"
+dependencies = [
+    "uip-core",
+    "uip-plugin-sdk",
+    "uip-engine-obsei",
+    "uip-plugin-builtin-core",
+    "uip-control-plane",
+    "uip-data-plane",
+]
+
+[dependency-groups]
+# Nhóm công cụ phát triển và kiểm tra chất lượng mã nguồn dùng chung toàn workspace
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+]
+
+[tool.uv.sources]
+uip-core = { workspace = true }
+uip-plugin-sdk = { workspace = true }
+uip-engine-obsei = { workspace = true }
+uip-plugin-builtin-core = { workspace = true }
+uip-control-plane = { workspace = true }
+uip-data-plane = { workspace = true }
+
+[tool.uv.workspace]
+# Danh sách thành viên được bổ sung tuần tự qua từng Phase:
+members = [
+    "packages/uip-core",
+    "packages/uip-plugin-sdk",
+    "packages/uip-engine-obsei",
+    "plugins/uip-plugin-builtin-core",
+    "services/control-plane",
+    "services/data-plane",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [".agent", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"services/control-plane/src/uip_control_plane/api/**/*.py" = ["B008"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+mypy_path = [
+    "packages/uip-core/src",
+    "packages/uip-plugin-sdk/src",
+    "packages/uip-engine-obsei/src",
+    "plugins/uip-plugin-builtin-core/src",
+    "services/control-plane/src",
+    "services/data-plane/src",
+]
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["yaml", "duckdb", "duckdb.*", "celery", "celery.*", "docker"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "packages", "services", "plugins"]
+python_files = ["test_*.py"]
+addopts = "-q"
